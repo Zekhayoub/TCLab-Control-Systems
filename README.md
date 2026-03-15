@@ -3,6 +3,8 @@
 
 This repository contains the implementation of a closed-loop temperature control system using Python and the TCLab hardware. The project focuses on the modeling, design, and validation of a discrete PID controller combined with a Lead-Lag Feedforward strategy to reject physical thermal disturbances.
 
+> **Methodology:** Design → Implementation → Testing → Real-world Validation
+
 ## Overview
 
 The objective of this project is to stabilize the temperature of a physical system subject to external measured disturbances. The workflow spans from data-driven system identification to the real-time deployment of control algorithms on an Arduino-based microcontroller.
@@ -85,7 +87,30 @@ The objective of this project is to stabilize the temperature of a physical syst
   <img src="assets/pid_internals.png" alt="PID Simulation" width="500">
 </p>
 
-### 4. Hardware Validation
+### 4. Robustness Testing and Scenario Analysis
+
+Before deploying the controller on the physical TCLab platform, the control architecture was rigorously evaluated through a series of simulation scenarios designed to stress-test stability, robustness, and disturbance rejection.
+
+Each scenario was first analyzed in simulation and then replicated on the physical hardware.
+
+Key scenarios included:
+
+* **Baseline Comparison:** Open-loop responses were compared against closed-loop control to quantify the performance gains introduced by the PID controller and the Feedforward compensator.
+
+* **Feedforward Impact:** The system was evaluated both with and without Feedforward compensation to isolate its contribution to disturbance rejection.
+
+* **Controller Stability Limits:** The PID was intentionally mistuned (excessively high proportional gain $K_c$) to analyze oscillatory behavior, overshoot, and stability margins.
+
+* **Extreme Disturbances:** Large disturbance inputs (+20% DV step) were introduced to stress-test recovery dynamics and validate the anti-windup protection.
+
+* **Dynamic Setpoint Tracking:** Ramp setpoints were used instead of simple step inputs to verify continuous tracking performance.
+
+* **Mode Switching:** The system was tested when switching between automatic PID control and manual operation to ensure stable integration of the Feedforward path.
+
+
+This systematic approach ensured that the controller was thoroughly validated in simulation before being deployed on the physical thermal system.
+
+### 5. Hardware Validation
 * **Physical Deployment:** Transitioned control algorithms from simulation to real-time execution on the physical **TCLab Arduino hardware**.
 
 * **Active Disturbance Rejection:** Demonstrated that the **Feedforward compensator** actively neutralizes an **unmeasured 10% load disturbance** significantly faster than a standard feedback loop.
