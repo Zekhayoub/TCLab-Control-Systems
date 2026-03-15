@@ -15,7 +15,7 @@ The objective of this project is to stabilize the temperature of a physical syst
 </p>
 
 
-### Why This Project Matters 
+## Why This Project Matters 
 
 * **Bridging Theory and Reality:** Unlike purely simulated control systems, this project deals with real-world physical constraints such as sensor noise, actuator saturation, and thermal dead time.
 
@@ -23,8 +23,16 @@ The objective of this project is to stabilize the temperature of a physical syst
 
 * **End-to-End Engineering Workflow:** The project demonstrates the full control engineering pipeline—from experimental data collection and system identification to controller design, simulation validation, and real-time deployment on physical hardware.
 
+## Tech Stack
 
-### Key Features
+* **Language:** Python 3.x
+* **Control & Math:** `NumPy`, `SciPy`, `python-control`
+* **Visualization:** `Matplotlib`
+* **Hardware Interface:** `PySerial`
+* **Development Environment:** Jupyter Notebooks, VS Code
+* **Hardware Platform:** TCLab (Arduino-based thermal control system)
+
+## Key Features
 * **System Identification:** Extracted parameters for Manipulated (MV) and Disturbance (DV) variables utilizing FOPDT/SOPDT models.
 
 * **Discrete PID Controller:** Custom Euler Backward Difference implementation featuring dynamic anti-windup and seamless auto/manual transitions.
